@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE-SEMENTE · SISTEMA BOLD · Carrossel BR Pro
+  Copie este arquivo para a pasta da tarefa como index.html.
+  Troque o tema em <html data-sistema="bold" data-tema="...">.
+  Temas: carvao-vermelho | preto-neon | creme-tinta | azul-eletrico
+  Substitua o bloco depois de <!-- SLIDES_AQUI --> por 1 <section class="slide"> por página.
+  Layouts disponíveis: B01–B10 (ver references/layouts.md).
+-->
+<html lang="pt-BR" data-sistema="bold" data-tema="carvao-vermelho">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --display: 'Anton', sans-serif;
+    --corpo: 'Archivo', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  /* ---------- TEMAS ---------- */
+  [data-tema="carvao-vermelho"]{ --bg:#121113; --tinta:#f4f1ec; --suave:#9a9690; --destaque:#ff2e3f; --linha:#2c2a2e; }
+  [data-tema="preto-neon"]{      --bg:#0a0a0a; --tinta:#f6f6f6; --suave:#8c8c8c; --destaque:#c6ff00; --linha:#222; }
+  [data-tema="creme-tinta"]{     --bg:#f0e9dd; --tinta:#15130f; --suave:#6b6358; --destaque:#e2401c; --linha:#d6cbb8; }
+  [data-tema="azul-eletrico"]{   --bg:#0b1020; --tinta:#eef2ff; --suave:#8a93b2; --destaque:#3b6bff; --linha:#1e2740; }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ background:#3a3a3a; }
+  body{ display:flex; flex-direction:column; align-items:center; gap:32px; padding:40px; }
+
+  /* ---------- TAMANHOS DE SLIDE ---------- */
+  .slide{
+    position:relative; overflow:hidden;
+    background:var(--bg); color:var(--tinta);
+    font-family:var(--corpo);
+    display:flex; flex-direction:column;
+    padding:90px 80px;
+  }
+  .slide.feed{     width:1080px; height:1350px; }
+  .slide.quadrado{ width:1080px; height:1080px; }
+  .slide.story{    width:1080px; height:1920px; padding:220px 80px 260px; } /* safe-zone topo/base */
+
+  /* grão sutil */
+  .slide::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- TIPOGRAFIA ---------- */
+  .kicker{ font-family:var(--mono); font-size:30px; letter-spacing:.22em; text-transform:uppercase; color:var(--destaque); font-weight:600; }
+  .h-gancho{ font-family:var(--display); font-size:140px; line-height:.92; letter-spacing:-.01em; text-transform:uppercase; }
+  .h-grande{ font-family:var(--display); font-size:104px; line-height:.94; text-transform:uppercase; }
+  .h-medio{  font-family:var(--display); font-size:72px;  line-height:1.0;  text-transform:uppercase; }
+  .destaque{ color:var(--destaque); }
+  .corpo{ font-family:var(--corpo); font-size:38px; line-height:1.4; color:var(--tinta); max-width:18ch; }
+  .corpo.suave{ color:var(--suave); }
+  .lead{ font-family:var(--corpo); font-size:44px; line-height:1.35; font-weight:600; }
+  .num-mega{ font-family:var(--display); font-size:300px; line-height:.8; color:var(--destaque); }
+
+  /* ---------- HELPERS DE LAYOUT ---------- */
+  .topo{ display:flex; justify-content:space-between; align-items:center; }
+  .preenche{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:40px; }
+  .empilha{ display:flex; flex-direction:column; gap:28px; }
+  .rodape{ margin-top:auto; display:flex; justify-content:space-between; align-items:flex-end;
+           font-family:var(--mono); font-size:26px; color:var(--suave); letter-spacing:.05em; }
+  .pagina{ font-family:var(--mono); font-size:26px; color:var(--suave); }
+  .barra{ width:120px; height:10px; background:var(--destaque); }
+  .lista-num{ display:flex; flex-direction:column; gap:36px; }
+  .item{ display:flex; gap:32px; align-items:flex-start; }
+  .item .n{ font-family:var(--display); font-size:64px; color:var(--destaque); line-height:1; min-width:1.4ch; }
+  .item .txt{ font-size:36px; line-height:1.35; padding-top:6px; }
+  .item .txt b{ font-weight:800; }
+  .tag{ display:inline-block; font-family:var(--mono); font-size:24px; padding:10px 20px; border:2px solid var(--destaque); color:var(--destaque); border-radius:999px; letter-spacing:.08em; text-transform:uppercase; width:max-content; }
+  .citacao{ font-family:var(--display); font-size:88px; line-height:1.02; text-transform:uppercase; }
+  .foto{ width:100%; height:100%; object-fit:cover; }
+  .poco{ position:relative; border-radius:8px; overflow:hidden; }
+  .cta-box{ border:4px solid var(--destaque); padding:56px; display:flex; flex-direction:column; gap:24px; }
+  .pill-cta{ font-family:var(--mono); font-size:30px; color:var(--bg); background:var(--destaque); padding:18px 32px; width:max-content; font-weight:600; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+
+<!-- SLIDES_AQUI -->
+<!--
+  Exemplo de capa (B01) — apague e construa os seus.
+  Cada página é UM <section class="slide feed">. O último deve ter classe .cta no bloco final.
+-->
+<section class="slide feed">
+  <div class="topo">
+    <span class="kicker">Vibe Coding · 01</span>
+    <span class="barra"></span>
+  </div>
+  <div class="preenche">
+    <h1 class="h-gancho">VOCÊ NÃO<br>PRECISA<br><span class="destaque">SABER</span><br>CODAR.</h1>
+    <p class="corpo suave">Precisa saber mandar. O resto a IA faz.</p>
+  </div>
+  <div class="rodape">
+    <span>@seu_perfil</span>
+    <span class="pagina">arrasta →</span>
+  </div>
+</section>
+
+</body>
+</html>

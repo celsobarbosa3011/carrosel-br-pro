@@ -1,0 +1,26 @@
+{
+  "name": "carrossel-br-pro",
+  "version": "1.0.0",
+  "description": "Skill de carrossel para Instagram/LinkedIn em PT-BR — 3 sistemas visuais (Editorial, Suíço, Bold), HTML único renderizado em PNG via Playwright. Feita para agentes (Claude Code / Codex).",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "validar": "node validar-deck.mjs",
+    "postinstall": "playwright install chromium"
+  },
+  "keywords": [
+    "carrossel",
+    "instagram",
+    "linkedin",
+    "social-card",
+    "claude-skill",
+    "agent-skill",
+    "pt-br",
+    "claude-code"
+  ],
+  "author": "Comunidade BR de Skills",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

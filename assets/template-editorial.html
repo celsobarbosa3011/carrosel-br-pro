@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE-SEMENTE · SISTEMA EDITORIAL · Carrossel BR Pro
+  Copie para a pasta da tarefa como index.html.
+  Troque o tema em <html data-sistema="editorial" data-tema="...">.
+  Temas: tinta | indigo | floresta | kraft | duna | meia-noite
+  Editorial SEM atmosfera = não é Editorial. Mantenha o grão de papel.
+  Layouts: E01–E10 (ver references/layouts.md).
+-->
+<html lang="pt-BR" data-sistema="editorial" data-tema="tinta">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --display: 'Fraunces', serif;
+    --corpo: 'Newsreader', serif;
+    --mono: 'Space Mono', monospace;
+  }
+  /* TEMAS: --bg / --tinta / --suave / --destaque */
+  [data-tema="tinta"]{      --bg:#f1efea; --tinta:#0a0a0b; --suave:#55524c; --destaque:#a3331f; --linha:#d8d4cb; }
+  [data-tema="indigo"]{     --bg:#f1f3f5; --tinta:#0a1f3d; --suave:#4d5a6e; --destaque:#1f5fa3; --linha:#d3d8df; }
+  [data-tema="floresta"]{   --bg:#f5f1e8; --tinta:#1a2e1f; --suave:#4f5b4e; --destaque:#7a5a1f; --linha:#dcd6c6; }
+  [data-tema="kraft"]{      --bg:#eedfc7; --tinta:#2a1e13; --suave:#6a5740; --destaque:#a3491f; --linha:#d7c4a3; }
+  [data-tema="duna"]{       --bg:#f0e6d2; --tinta:#1f1a14; --suave:#675e4c; --destaque:#9a6a2f; --linha:#d9cbac; }
+  [data-tema="meia-noite"]{ --bg:#0e0d0c; --tinta:#ece2cf; --suave:#9c948440; --destaque:#d4a04a; --linha:#2a2722; --suave:#9c9484; }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  figure{ margin:0; }
+  html,body{ background:#3a3a3a; }
+  body{ display:flex; flex-direction:column; align-items:center; gap:32px; padding:40px; }
+
+  .slide{
+    position:relative; overflow:hidden;
+    background:var(--bg); color:var(--tinta);
+    font-family:var(--corpo);
+    display:flex; flex-direction:column;
+    padding:96px 84px;
+  }
+  .slide.feed{     width:1080px; height:1350px; }
+  .slide.quadrado{ width:1080px; height:1080px; }
+  .slide.story{    width:1080px; height:1920px; padding:240px 84px 280px; }
+
+  /* ATMOSFERA — grão de papel + aquarela leve */
+  .slide::before{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(120% 80% at 80% 0%, color-mix(in srgb, var(--destaque) 8%, transparent), transparent 60%),
+      radial-gradient(100% 70% at 0% 100%, color-mix(in srgb, var(--tinta) 6%, transparent), transparent 55%);
+  }
+  .slide::after{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.06; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .slide > *{ position:relative; z-index:1; }
+
+  /* TIPOGRAFIA */
+  .label{ font-family:var(--mono); font-size:26px; letter-spacing:.16em; text-transform:uppercase; color:var(--destaque); }
+  .h-display{ font-family:var(--display); font-size:132px; font-weight:400; line-height:.96; letter-spacing:-.01em; }
+  .h-titulo{  font-family:var(--display); font-size:92px;  font-weight:400; line-height:1.0; }
+  .h-sub{     font-family:var(--display); font-size:60px;  font-weight:400; line-height:1.05; font-style:italic; }
+  .corpo{ font-family:var(--corpo); font-size:38px; line-height:1.5; max-width:26ch; }
+  .corpo.suave{ color:var(--suave); }
+  .destaque{ color:var(--destaque); }
+  .em{ font-style:italic; }
+  .pull{ font-family:var(--display); font-size:76px; font-style:italic; line-height:1.08; }
+  .drop::first-letter{ font-family:var(--display); font-size:2.4em; float:left; line-height:.78; padding:14px 18px 0 0; color:var(--destaque); }
+
+  /* HELPERS DE LAYOUT */
+  .topo{ display:flex; justify-content:space-between; align-items:baseline; }
+  .preenche{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:40px; }
+  .empilha{ display:flex; flex-direction:column; gap:28px; }
+  .fio{ height:1px; background:var(--linha); }
+  .rodape{ margin-top:auto; padding-top:28px; border-top:1px solid var(--linha);
+           display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:24px; color:var(--suave); letter-spacing:.04em; }
+  .ledger{ display:flex; flex-direction:column; }
+  .ledger .linha{ display:flex; justify-content:space-between; gap:28px; padding:26px 0; border-bottom:1px solid var(--linha); }
+  .ledger .linha .k{ font-size:36px; }
+  .ledger .linha .v{ font-family:var(--display); font-size:44px; color:var(--destaque); }
+  .margem{ font-family:var(--mono); font-size:24px; color:var(--suave); writing-mode:vertical-rl; }
+  .poco{ position:relative; overflow:hidden; border-radius:4px; }
+  .foto{ width:100%; height:100%; object-fit:cover; }
+  .legenda{ font-family:var(--mono); font-size:22px; color:var(--suave); margin-top:14px; }
+  .cta-ed{ display:flex; flex-direction:column; gap:24px; border-top:3px solid var(--destaque); padding-top:36px; }
+  .pill-cta{ font-family:var(--mono); font-size:28px; color:var(--bg); background:var(--destaque); padding:16px 30px; width:max-content; }
+</style>
+</head>
+<body>
+
+<!-- SLIDES_AQUI -->
+<section class="slide feed">
+  <div class="topo">
+    <span class="label">Ensaio · 01</span>
+    <span class="label">N.º 01</span>
+  </div>
+  <div class="preenche">
+    <h1 class="h-display">O ócio<br><span class="em destaque">criativo</span><br>voltou.</h1>
+    <p class="corpo suave">Por que as melhores ideias chegam quando você para de procurar.</p>
+  </div>
+  <div class="rodape">
+    <span>@seu_perfil</span>
+    <span>arrasta →</span>
+  </div>
+</section>
+
+</body>
+</html>

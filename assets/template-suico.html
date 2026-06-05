@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE-SEMENTE · SISTEMA SUÍÇO · Carrossel BR Pro
+  Copie para a pasta da tarefa como index.html.
+  Troque o destaque em <html data-sistema="suico" data-destaque="...">.
+  Destaques: azul-klein | amarelo | verde-limao | laranja
+  Regra dura: quanto MAIOR o título, mais FINO o peso. Use as classes tipadas.
+  Layouts: S01–S10 (ver references/layouts.md).
+-->
+<html lang="pt-BR" data-sistema="suico" data-destaque="azul-klein">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grotesca: 'Archivo', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+  [data-destaque="azul-klein"]{ --destaque:#002FA7; }
+  [data-destaque="amarelo"]{    --destaque:#FFD500; }
+  [data-destaque="verde-limao"]{--destaque:#9FE000; }
+  [data-destaque="laranja"]{    --destaque:#FF5A1F; }
+
+  :root{ --papel:#f4f3f0; --tinta:#111114; --suave:#6f6e6b; --linha:#d9d8d4; }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ background:#3a3a3a; }
+  body{ display:flex; flex-direction:column; align-items:center; gap:32px; padding:40px; }
+
+  .slide{
+    position:relative; overflow:hidden;
+    background:var(--papel); color:var(--tinta);
+    font-family:var(--grotesca);
+    display:flex; flex-direction:column;
+    padding:88px 80px;
+  }
+  .slide.feed{     width:1080px; height:1350px; }
+  .slide.quadrado{ width:1080px; height:1080px; }
+  .slide.story{    width:1080px; height:1920px; padding:220px 80px 260px; }
+
+  /* TIPOGRAFIA — quanto maior, mais fino */
+  .h-hero{      font-size:128px; font-weight:300; line-height:.92; letter-spacing:-.02em; }
+  .h-statement{ font-size:88px;  font-weight:400; line-height:.98; letter-spacing:-.015em; }
+  .h-xl{        font-size:64px;  font-weight:500; line-height:1.02; }
+  .h-bloco{     font-size:44px;  font-weight:600; line-height:1.1; }
+  .num-mega{    font-size:240px; font-weight:300; line-height:.82; letter-spacing:-.03em; color:var(--destaque); }
+  .corpo{ font-size:34px; font-weight:400; line-height:1.45; max-width:24ch; }
+  .corpo.suave{ color:var(--suave); }
+  .t-meta{ font-family:var(--mono); font-size:24px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
+  .t-rotulo{ font-family:var(--mono); font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:var(--destaque); font-weight:700; }
+  .destaque{ color:var(--destaque); }
+
+  /* GRID / FIOS */
+  .topo{ display:flex; justify-content:space-between; align-items:baseline; padding-bottom:28px; border-bottom:2px solid var(--tinta); }
+  .preenche{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:44px; }
+  .fio{ height:2px; background:var(--tinta); width:100%; }
+  .fio.fina{ height:1px; background:var(--linha); }
+  .rodape{ margin-top:auto; padding-top:28px; border-top:2px solid var(--tinta);
+           display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:24px; color:var(--suave); }
+
+  /* COMPONENTES DE DADO */
+  .kpi-torre{ display:flex; flex-direction:column; gap:0; }
+  .kpi{ display:flex; align-items:baseline; gap:24px; padding:28px 0; border-bottom:1px solid var(--linha); }
+  .kpi .v{ font-size:96px; font-weight:300; color:var(--destaque); line-height:1; min-width:4ch; }
+  .kpi .l{ font-size:30px; color:var(--suave); }
+  .hbar{ display:flex; flex-direction:column; gap:24px; }
+  .hbar .linha{ display:flex; flex-direction:column; gap:8px; }
+  .hbar .topo-linha{ display:flex; justify-content:space-between; font-size:28px; }
+  .hbar .trilho{ height:18px; background:var(--linha); }
+  .hbar .fill{ height:18px; background:var(--destaque); }
+  .matriz{ display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--linha); border:2px solid var(--linha); }
+  .matriz .cel{ background:var(--papel); padding:40px; display:flex; flex-direction:column; gap:14px; min-height:240px; }
+  .matriz .cel .n{ font-family:var(--mono); font-size:24px; color:var(--destaque); }
+  .matriz .cel .t{ font-size:34px; font-weight:600; line-height:1.1; }
+  .matriz .cel .d{ font-size:26px; color:var(--suave); line-height:1.35; }
+  .lista-num{ display:flex; flex-direction:column; }
+  .lista-num .item{ display:flex; gap:32px; padding:30px 0; border-bottom:1px solid var(--linha); }
+  .lista-num .item .n{ font-family:var(--mono); font-size:34px; color:var(--destaque); min-width:2.4ch; }
+  .lista-num .item .txt{ font-size:34px; line-height:1.3; }
+  .foto{ width:100%; height:100%; object-fit:cover; }
+  .poco{ position:relative; overflow:hidden; }
+  .cta-suico{ display:flex; flex-direction:column; gap:24px; }
+  .pill-cta{ font-family:var(--mono); font-weight:700; font-size:30px; background:var(--destaque); color:var(--papel); padding:18px 34px; width:max-content; letter-spacing:.04em; }
+  [data-destaque="amarelo"] .pill-cta, [data-destaque="verde-limao"] .pill-cta{ color:#111; }
+</style>
+</head>
+<body>
+
+<!-- SLIDES_AQUI -->
+<section class="slide feed">
+  <div class="topo">
+    <span class="t-rotulo">Método</span>
+    <span class="t-meta">01 / 07</span>
+  </div>
+  <div class="preenche">
+    <h1 class="h-hero">Três<br>passos<br>pra <span class="destaque">escalar</span>.</h1>
+    <p class="corpo suave">Sem ferramenta nova. Só a ordem certa.</p>
+  </div>
+  <div class="rodape">
+    <span>@seu_perfil</span>
+    <span>arrasta →</span>
+  </div>
+</section>
+
+</body>
+</html>
